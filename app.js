@@ -1,5 +1,8 @@
 const express = require("express")
+var cors = require('cors')
+
 const app = express()
+app.use(cors())
 const router = express.Router()
 
 app.get("/jello", function(req,res) {
@@ -7,12 +10,18 @@ app.get("/jello", function(req,res) {
 })
 
 router.get("/songs", function(req,res) {
-    const song = {
-        title: "A Thousand Eyes",
-        artist: "Mirical of Sound"
-    }
+    const songs = [
+        {
+            title: "A Thousand Eyes",
+            artist: "Mirical of Sound"
+        },
+        {
+            title: "Compass",
+            artist: "Mili"
+        }
+    ]
 
-    res.json(song)
+    res.json(songs)
 })
 
 app.use("/api", router)
